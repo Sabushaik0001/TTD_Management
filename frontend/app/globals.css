@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #F8FAFC;
+  --card: #ffffff;
+  --border: #E2E8F0;
+  --text: #1E293B;
+  --muted: #64748B;
+}
+
+.dark {
+  --bg: #0F172A;
+  --card: #1E293B;
+  --border: #334155;
+  --text: #F1F5F9;
+  --muted: #94A3B8;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+  .gov-card {
+    @apply rounded-xl bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 shadow-md hover:shadow-lg transition-shadow duration-200;
+  }
+  .gov-table-header {
+    @apply bg-[#003366] text-white;
+  }
+  .gov-table-row-even {
+    @apply bg-white dark:bg-slate-800;
+  }
+  .gov-table-row-odd {
+    @apply bg-slate-50 dark:bg-slate-700/50;
+  }
+}
